@@ -37,7 +37,7 @@ Modify the contents of `zeus_config.yaml` as needed to include your `wandb` acco
 
 Data download links:
 ### ShapeNet Scene Dataset
-ShapeNet(73.4 GB): Data is available [here](https://s3.eu-central-1.amazonaws.com/avg-projects/occupancy_networks/data/dataset_small_v1.1.zip) (taken from [Occupancy Networks](https://github.com/autonomousvision/occupancy_networks)). Put the extracted `onet` folder under `../data/shapenet`.
+ShapeNet(68.4 GB): Data is available [here](https://s3.eu-central-1.amazonaws.com/avg-projects/occupancy_networks/data/dataset_small_v1.1.zip) (taken from [Occupancy Networks](https://github.com/autonomousvision/occupancy_networks)). Put the extracted `onet` folder under `../data/shapenet`.
 
 ### Synthetic Indoor Scene Dataset
 
@@ -92,15 +92,6 @@ Useful flags for `test.py` include:
 
 
 ## Citation
-
-```bibtex
-@inproceedings{huang2023nksr,
-  title={Neural Kernel Surface Reconstruction},
-  author={Huang, Jiahui and Gojcic, Zan and Atzmon, Matan and Litany, Or and Fidler, Sanja and Williams, Francis},
-  booktitle={Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition},
-  pages={4369--4379},
-  year={2023}
-}
-```
+This repository contains the official implementation of the manuscript currently submitted to The Visual Computer.
 
 
