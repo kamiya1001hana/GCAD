@@ -1,0 +1,36 @@
+_scannet_root: "../data/scannet"
+_scannet_transforms:
+  - name: "Centralize"
+    args: {}
+  - name: "SubsamplePointcloud"
+    args: { "N": 100000 }
+
+train_dataset: ScanNetDataset
+val_dataset: ScanNetDataset
+test_dataset: ScanNetDataset
+
+train_val_num_workers: 4
+test_num_workers: 4
+
+train_kwargs:
+  base_path: ${_scannet_root}
+  split: "train"
+  transforms: ${_scannet_transforms}
+  random_seed: 0
+  custom_name: "scannet"
+
+val_kwargs:
+  base_path: ${_scannet_root}
+  split: "val"
+  transforms: ${_scannet_transforms}
+  random_seed: 42
+  custom_name: "scannet"
+
+test_kwargs:
+  base_path: ${_scannet_root}
+  split: "val"
+  transforms: ${_scannet_transforms}
+  random_seed: 42
+  custom_name: "scannet"
+
+test_set_shuffle: false

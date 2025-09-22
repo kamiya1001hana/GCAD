@@ -1,0 +1,66 @@
+# synthetic_room.yaml
+
+_synthetic_root: "../data/synthetic_room_dataset"
+_train_rooms: ["rooms_04", "rooms_05", "rooms_06","rooms_07","rooms_08"]
+# _test_rooms: [ "rooms_08"]
+_synthetic_custom_name: "synthetic_room"
+_sybthetic_transforms: 
+  - name: "Centralize"
+    args: {}
+
+
+train_dataset: SyntheticRoomDataset
+val_dataset: SyntheticRoomDataset
+test_dataset: SyntheticRoomDataset
+
+train_val_num_workers: 4
+test_num_workers: 4
+
+# train_kwargs:
+#   base_path: ${_synthetic_root}
+#   room_list: ${_train_rooms}
+#   split: "all"                 # 不使用 lst，内部自动扫描所有子文件夹
+#   transforms: ${_sybthetic_transforms}
+#   random_seed: 0
+#   custom_name: ${_synthetic_custom_name}
+
+# val_kwargs:
+#   base_path: ${_synthetic_root}
+#   room_list: ${_test_rooms}
+#   split: "all"
+#   transforms: ${_sybthetic_transforms}
+#   random_seed: "fixed"
+#   custom_name: ${_synthetic_custom_name}
+
+# test_kwargs:
+#   base_path: ${_synthetic_root}
+#   room_list: ${_test_rooms}
+#   split: "all"
+#   transforms: ${_sybthetic_transforms}
+#   random_seed: "fixed"
+#   custom_name: ${_synthetic_custom_name}
+train_kwargs:
+  base_path: ${_synthetic_root}
+  room_list: ${_train_rooms}
+  split: "train"
+  transforms: ${_sybthetic_transforms}
+  random_seed: 0
+  custom_name: ${_synthetic_custom_name}
+
+val_kwargs:
+  base_path: ${_synthetic_root}
+  room_list: ${_train_rooms}
+  split: "val"
+  transforms: ${_sybthetic_transforms}
+  random_seed: "fixed"
+  custom_name: ${_synthetic_custom_name}
+
+test_kwargs:
+  base_path: ${_synthetic_root}
+  room_list: ${_train_rooms}
+  split: "test"
+  transforms: ${_sybthetic_transforms}
+  random_seed: "fixed"
+  custom_name: ${_synthetic_custom_name}
+
+test_set_shuffle: false

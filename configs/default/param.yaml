@@ -1,0 +1,75 @@
+# Visualize during test time
+visualize: false
+
+# Shuffle test set
+test_set_shuffle: false
+
+# Don't visualize mesh during training
+no_mesh_vis: false
+
+# Print running iterations for the solver
+solver_verbose: false
+
+# Print estimated input density during forward
+runtime_density: false
+
+# Visualize hash-tree and input during forward
+runtime_visualize: false
+
+# Print metrics during testing
+test_print_metrics: true
+
+# Up-sampling rate during mesh extraction
+test_n_upsample: 2
+
+# Use gt structure during testing (useful for overfit debugging)
+test_use_gt_structure: false
+
+# Test-time transform (for generalization experiments)
+test_transform: null
+
+cond: true
+
+# Load ckpt from URL.
+url: ''
+
+phases:
+    diffusion_epochs: 20    # 扩散训练轮次
+    joint_epochs: 100      # 联合训练轮次
+    lr_diffusion: 1e-4     # 扩散模型学习率
+    lr_joint: 5e-4
+
+    
+diffusion_specs_cond:
+  timesteps: 1000
+  objective: pred_x0
+  loss_type: l2
+  perturb_pc: partial
+  crop_percent: 0.5
+  sample_pc_size: 128
+  normal_adjustment_factor: 0.1
+
+diffusion_model_specs_cond:
+  dim: 384
+  depth: 4
+  ff_dropout: 0.3
+  cond: true
+  cross_attn: true
+  cond_dropout: false
+  point_feature_dim: 384
+  lambda_normal: 0.1
+  
+diffusion_specs_uncond:
+  timesteps: 1000
+  objective: pred_x0
+  loss_type: l2
+  normal_adjustment_factor: 0.1
+
+
+diffusion_model_specs_uncond:
+  dim: 384
+  depth: 4
+  ff_dropout: 0.3
+  cond: false
+
+
